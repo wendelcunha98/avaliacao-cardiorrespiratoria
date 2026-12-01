@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relatório de Avaliação Cardiorrespiratória</title>
+  <link rel="stylesheet" href="styles-clean.css">
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="controls">
+      <header>
+        <p class="eyebrow">LAUDO PADRONIZADO</p>
+        <h1>Avaliação<br><span>Cardiorrespiratória</span></h1>
+      </header>
+
+      <section class="control-section">
+        <h2>Dados do paciente</h2>
+        <div class="field-grid">
+          <label>Nome <input id="patientName" value="Patrícia Lopes"></label>
+          <label>Idade <input id="patientAge" type="number" value="47"></label>
+          <label>Sexo <select id="patientSex"><option value="Feminino">Feminino</option><option value="Masculino">Masculino</option></select></label>
+          <label>Peso (kg) <input id="patientWeight" type="number" step="0.1" value=""></label>
+        </div>
+      </section>
+
+      <section class="control-section">
+        <h2>Teste incremental</h2>
+        <p class="section-note">Preencha velocidade, FC e PSE.</p>
+        <div class="table-wrap">
+          <table id="testTable">
+            <thead><tr><th>Vel. (km/h)</th><th>FC (bpm)</th><th>PSE</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="row-actions">
+          <button id="addRow" type="button">+ Etapa</button>
+          <button id="removeRow" class="secondary" type="button">− Etapa</button>
+        </div>
+      </section>
+
+      <section class="control-section">
+        <h2>Prescrição</h2>
+        <div class="field-grid">
+          <label>FC máxima <input id="maxHrInput" type="number" value="173">
+            <button id="useAgeFormula" class="age-mode active" type="button" aria-pressed="true" title="Ativar ou desativar o cálculo da FC máxima pela idade">FC pela idade · 220 − idade</button>
+          </label>
+          <label>VO₂máx (mL/kg/min) <input id="vo2Input" type="number" step="0.1" value="48.3"></label>
+          <label>Velocidade contínua <input id="continuousSpeed" type="number" step="0.1" value="8"></label>
+          <label>Início intervalo <input id="intervalLow" type="number" step="0.1" value="8"></label>
+          <label>Fim intervalo <input id="intervalHigh" type="number" step="0.1" value="12"></label>
+        </div>
+      </section>
+
+      <button id="downloadBtn" class="download-btn" type="button">Baixar imagem PNG</button>
+    </aside>
+
+    <section class="preview-area">
+      <div id="report" class="report">
+        <header class="report-header">
+          <div class="runner-mark" aria-hidden="true">
+            <svg viewBox="0 0 90 90"><circle cx="48" cy="11" r="8"/><path d="M44 20l-13 16 18 10-10 20 18 15"/><path d="M31 36l-18 12-9-2M49 46l20 9 15 20M39 66l-22 12H5"/><path d="M45 21l16 12 13-5"/><circle cx="31" cy="47" r="3"/></svg>
+          </div>
+          <div class="title-block">
+            <h2>Avaliação Cardiorrespiratória</h2>
+            <p>Teste incremental em esteira</p>
+          </div>
+          <div class="wst-brand" aria-label="Método WST"><strong>MÉTODO WST</strong></div>
+        </header>
+
+        <div class="patient-card">
+          <div><strong id="patientNameOut">Patrícia Lopes</strong><small><span id="patientAgeOut">47</span> anos</small></div>
+          <div class="metric"><span class="heart">♡</span><p><small>FC máxima informada</small><strong><span id="maxHrOut">173</span> bpm</strong></p></div>
+          <div class="metric"><span class="oxygen">O₂</span><p><small>VO₂máx estimado</small><strong><span id="vo2Out">48,3</span> mL/kg/min</strong></p></div>
+          <div class="metric protocol"><span class="clipboard">▤</span><p><small>Protocolo</small><strong>Incremento de velocidade<br>a cada 2 minutos</strong></p></div>
+        </div>
+
+        <div class="content-grid">
+          <section class="results-panel">
+            <h3>Resultados do teste</h3>
+            <table class="results-table"><thead><tr><th>Velocidade<br>(km/h)</th><th>Frequência<br>cardíaca (bpm)</th><th>PSE</th></tr></thead><tbody id="resultsBody"></tbody></table>
+          </section>
+
+          <section class="chart-panel">
+            <h3>Resposta da frequência cardíaca<br>ao incremento de velocidade</h3>
+            <div class="chart-wrap"><canvas id="fcChart" width="760" height="410"></canvas></div>
+          </section>
+        </div>
+
+        <div class="vo2-row">
+          <div class="vo2-card"><small>VO₂máx estimado</small><strong><span id="vo2Main">48,3</span> <span>mL/kg/min</span></strong></div>
+          <div class="percent-card"><small>Cálculo: <span id="metsFormula">13,80 METs × 3,5</span></small><div class="percent-line"><div class="bar-track"><div id="percentBar" class="bar-fill"></div></div><strong><span id="percentOut">51,45%</span> do VO₂máx</strong></div></div>
+        </div>
+
+        <section class="prescription">
+          <h3>Prescrição de treinamento</h3>
+          <div class="prescription-grid">
+            <article><h4>Treino contínuo<br><span>(30 minutos)</span></h4><div class="exercise-row"><div class="walk-icon">♟</div><p><small>Velocidade:</small> <strong><span id="continuousOut">8</span> km/h</strong></p></div><p class="observed">FC observada no teste: <strong><span id="continuousHr">133</span> bpm</strong></p><p class="observed">PSE observada: <strong><span id="continuousPse">9</span>/20</strong></p><div class="orientation">Orientação: manter velocidade contínua<br>durante todo o período.</div></article>
+            <article><h4>Treino intervalado<br><span>(30 minutos)</span></h4><div class="exercise-row"><div class="walk-icon">♟</div><p>Alternar entre <strong><span id="intervalLowOut">8</span> km/h</strong> por 1 minuto<br>e <strong><span id="intervalHighOut">12</span> km/h</strong> por 1 minuto</p></div><p class="observed">FC observada no teste: <strong><span id="intervalLowHr">133</span> – <span id="intervalHighHr">166</span> bpm</strong></p><p class="observed">PSE observada: <strong><span id="intervalLowPse">9</span> – <span id="intervalHighPse">12</span>/20</strong></p><div class="orientation">Alternar as intensidades em blocos de 1 minuto.</div></article>
+          </div>
+        </section>
+
+        <footer><b>i</b><p>As velocidades apresentadas são referências iniciais baseadas no teste incremental.<br>A intensidade deve ser acompanhada pela frequência cardíaca, percepção subjetiva de esforço e tolerância individual.</p></footer>
+      </div>
+    </section>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

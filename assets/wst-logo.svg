@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220">
+  <rect width="220" height="220" fill="white"/>
+  <g fill="none" stroke="#8ea0b4" stroke-width="2.2" stroke-linecap="round">
+    <path stroke-dasharray="1 14" d="M110 18C54 18 18 57 18 110s36 92 92 92 92-39 92-92S166 18 110 18Z"/>
+    <path stroke-dasharray="1 12" d="M110 38c-43 0-72 31-72 72s29 72 72 72 72-31 72-72-29-72-72-72Z"/>
+    <path stroke-dasharray="1 10" d="M110 58c-31 0-52 22-52 52s21 52 52 52 52-22 52-52-21-52-52-52Z"/>
+  </g>
+  <g fill="#8ea0b4">
+    <circle cx="110" cy="18" r="2"/><circle cx="110" cy="202" r="2"/><circle cx="18" cy="110" r="2"/><circle cx="202" cy="110" r="2"/>
+  </g>
+  <text x="110" y="103" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="800" fill="#18365d">MÉTODO</text>
+  <text x="110" y="133" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="36" font-weight="900" fill="#18365d">WST</text>
+</svg>
